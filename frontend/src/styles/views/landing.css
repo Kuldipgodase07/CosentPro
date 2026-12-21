@@ -42,6 +42,12 @@
 .lnav .mmb {
   display: none;
 }
+.lnav .btn--p, .mm .btn--p {
+  background: linear-gradient(135deg, var(--c-pink) 0%, #D4B2FF 55%, var(--c-lilac) 100%);
+  color: var(--c-night);
+  border-color: transparent;
+  font-weight: 600;
+}
 .mm {
   display: flex;
   flex-direction: column;
@@ -289,7 +295,29 @@
 }
 .h3 h1 b {
   font-weight: 600;
-  color: var(--c-pink);
+  background: linear-gradient(135deg, var(--c-pink) 0%, #D4B2FF 55%, var(--c-lilac) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+.sect.band h2,
+.cta h2,
+:root[data-theme="dark"] .sect h2 {
+  background: linear-gradient(135deg, var(--c-pink) 0%, #D4B2FF 55%, var(--c-lilac) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .sect h2 {
+    background: linear-gradient(135deg, var(--c-pink) 0%, #D4B2FF 55%, var(--c-lilac) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
 }
 .h3 .lead {
   font-size: clamp(16px, 1.8vw, 19px);

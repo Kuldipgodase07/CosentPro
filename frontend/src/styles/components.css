@@ -134,9 +134,10 @@
   filter: brightness(1.1);
 }
 .btn--r {
-  background: var(--hi);
-  color: var(--hi-ink);
-  border-color: var(--hi);
+  background: linear-gradient(135deg, var(--c-pink) 0%, #D4B2FF 55%, var(--c-lilac) 100%);
+  color: var(--c-night);
+  border-color: transparent;
+  font-weight: 600;
 }
 .btn--r:hover {
   filter: brightness(1.05);
