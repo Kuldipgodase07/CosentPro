@@ -3723,53 +3723,29 @@
       box-shadow: 0 18px 40px -26px var(--accent)
     }
 
-    .foot3 {
-      border-top: 1px solid var(--line);
-      padding-block: 48px 28px;
-      color: var(--ink-2);
-      font-size: 14px
-    }
-
-    .foot3 .cols {
-      display: grid;
-      grid-template-columns: 1.6fr repeat(3, minmax(0, 1fr));
-      gap: 32px
-    }
-
-    .foot3 h4 {
-      margin: 0 0 12px;
-      font-weight: 600;
-      font-size: 13px;
-      color: var(--ink);
-      letter-spacing: .06em;
-      text-transform: uppercase
-    }
-
-    .foot3 button {
-      display: block;
-      border: 0;
-      background: none;
-      padding: 4px 0;
-      color: var(--ink-2);
-      cursor: pointer;
-      font-size: 14px;
-      text-align: left
-    }
-
-    .foot3 button:hover {
-      color: var(--accent)
-    }
-
-    .foot3 .bt {
-      margin-top: 32px;
-      padding-top: 18px;
-      border-top: 1px solid var(--line);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      justify-content: space-between;
-      font-size: 13px
-    }
+    .foot3 { position: relative; overflow: hidden; border-top: 1px solid var(--line); padding-block: 56px 32px; color: var(--ink-2); font-size: 14px; background: var(--surface) }
+    :root[data-theme="dark"] .foot3 { background: radial-gradient(ellipse 46% 60% at 12% 100%, color-mix(in srgb, var(--c-blue) 22%, transparent), transparent 70%), radial-gradient(ellipse 46% 60% at 88% 100%, color-mix(in srgb, var(--c-lilac) 20%, transparent), transparent 70%), var(--c-night) }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .foot3 { background: radial-gradient(ellipse 46% 60% at 12% 100%, color-mix(in srgb, var(--c-blue) 22%, transparent), transparent 70%), radial-gradient(ellipse 46% 60% at 88% 100%, color-mix(in srgb, var(--c-lilac) 20%, transparent), transparent 70%), var(--c-night) } }
+    .foot3 .cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px }
+    .foot3 h4 { margin: 0 0 14px; padding-bottom: 10px; border-bottom: 1px solid var(--line); font-weight: 600; font-size: 13.5px; color: var(--accent); letter-spacing: .04em }
+    .foot3 button { display: block; border: 0; background: none; padding: 6px 0; color: var(--ink-2); cursor: pointer; font-size: 14px; text-align: left; transition: color .15s }
+    .foot3 button:hover { color: var(--ink) }
+    .foot3-mid { margin-top: 40px; padding: 28px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 1.15fr 1.15fr 1.15fr 1fr; gap: 24px; align-items: start }
+    .foot3-brand .brand-img { height: 40px }
+    .foot3-loc b { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); font-weight: 600; font-size: 14px; margin-bottom: 8px }
+    .foot3-flag { display: inline-grid; place-items: center; font-size: 10px; font-weight: 700; padding: 2px 5px; border-radius: 4px; background: var(--accent-soft); color: var(--accent) }
+    .foot3-loc p { font-size: 13px; line-height: 1.55; color: var(--ink-2); max-width: 28ch }
+    .foot3-contact { display: flex; flex-direction: column; gap: 8px; font-size: 13.5px }
+    .foot3-contact span { display: inline-flex; align-items: center; gap: 8px; color: var(--ink-2) }
+    .foot3-contact .ic { width: 16px; height: 16px; color: var(--accent) }
+    .foot3 .bt { margin-top: 24px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; font-size: 13px }
+    .foot3 .bt-l { display: flex; flex-direction: column; gap: 3px }
+    .foot3 .bt-l small, .foot3 .bt-c small { color: var(--ink-2); font-size: 12px; opacity: .85 }
+    .foot3 .bt-c { text-align: center; display: flex; flex-direction: column; gap: 3px }
+    .foot3 .bt-c strong { font-weight: 300; font-size: clamp(20px, 2.2vw, 26px); letter-spacing: -.02em; color: var(--ink) }
+    .foot3 .bt-r { display: flex; align-items: center; justify-content: flex-end; gap: 12px }
+    .foot3 .bt-r a { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; color: var(--ink-2); border: 1px solid var(--line); transition: all .15s }
+    .foot3 .bt-r a:hover { color: var(--accent); border-color: var(--accent) }
 
     .copyb {
       position: absolute;
@@ -4177,9 +4153,11 @@
         display: none
       }
 
-      .foot3 .cols {
+      .foot3 .cols, .foot3-mid {
         grid-template-columns: repeat(2, minmax(0, 1fr))
       }
+      .foot3 .bt { grid-template-columns: minmax(0, 1fr); text-align: center }
+      .foot3 .bt-r { justify-content: center }
     }
 
     @media (max-width:860px) {
@@ -4229,7 +4207,7 @@
         overflow-x: auto
       }
 
-      .foot3 .cols {
+      .foot3 .cols, .foot3-mid {
         grid-template-columns: minmax(0, 1fr)
       }
 
@@ -5812,11 +5790,25 @@ curl -X POST https://api.consentpro.example/v1/verify \\
     ${[['Phase 1', 'Core consent manager', ['Receipts and purpose binding', 'Granular revocation', 'Hash-chained audit log']], ['Phase 2', 'SDKs and interoperability', ['Web, Android, iOS SDKs', 'Receipt, FHIR and OIDC suites', 'Rights-request workflows']], ['Phase 3', 'Scale and sovereignty', ['Sovereign Gemma mode', '22-language notices', 'Regulator-ready reporting']]].map(p => `<div class="card phase"><div class="n">${p[0]}</div><h3>${p[1]}</h3><ul>${p[2].map(x => `<li>${x}</li>`).join('')}</ul></div>`).join('')}</div></div></section>
   <section class="sect" id="faq"><div class="wrap rv"><div class="eyebrow">FAQ</div><h2>Straight answers.</h2><div style="margin-top:32px;max-width:820px">${FAQ.map(f => `<details class="q"><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('')}</div></div></section>
   <section class="sect" style="padding-top:0"><div class="wrap rv"><div class="cta"><h2>Give your users a say. Give your auditors proof.</h2><div class="row" style="justify-content:center;margin-top:28px"><button class="btn btn--r btn--xl" data-go="signup">Create a free account</button><button class="btn btn--ghost btn--xl" data-go="login">Explore with demo accounts</button></div></div></div></section>
-  <footer class="foot3"><div class="wrap"><div class="cols"><div><a class="brand" href="#" data-scroll="top">${LOGO}</a><p style="margin-top:12px;max-width:34ch">Consent, in your hands. Built for the DPDP Act 2023 and GDPR.</p></div>
-    <div><h4>Product</h4>${[['product', 'Features'], ['how', 'How it works'], ['pricing', 'Pricing']].map(([k, l]) => `<button data-scroll="${k}">${l}</button>`).join('')}</div>
-    <div><h4>Compliance</h4>${[['compliance', 'DPDP and GDPR map'], ['why', 'Enforcement timeline'], ['faq', 'FAQ']].map(([k, l]) => `<button data-scroll="${k}">${l}</button>`).join('')}</div>
-    <div><h4>Get started</h4><button data-go="login">Log in</button><button data-go="signup">Create account</button><button data-scroll="dev">Developers</button></div></div>
-    <div class="bt"><span>© 2026 ConsentPro · Built by Team Data Geeks</span><span>Demo build · sample data only</span></div></div></footer>`;
+  <footer class="foot3"><div class="wrap">
+    <div class="cols">
+      <div><h4>Quick Links</h4><button data-scroll="top">Home</button><button data-scroll="audiences">Who It Is For</button><button data-scroll="how">How It Works</button><button data-scroll="demo">Live Hash Demo</button><button data-scroll="pricing">Pricing</button><button data-scroll="faq">FAQ</button></div>
+      <div><h4>Platform</h4><button data-scroll="product">Consent Manager</button><button data-go="login">Gemini AI Studio</button><button data-go="login">SHA-256 Audit Ledger</button><button data-go="login">Rights Queue (s.11–14)</button><button data-scroll="dev">Developer SDK &amp; REST</button></div>
+      <div><h4>Compliance</h4><button data-scroll="compliance">DPDP Act 2023 Map</button><button data-scroll="compliance">GDPR Alignment</button><button data-scroll="why">Enforcement Timeline</button><button data-scroll="product">Sovereign Gemma AI</button></div>
+      <div><h4>Get Started</h4><button data-go="login">Log In</button><button data-go="signup">Create Free Account</button><button data-go="login">Explore Demo Roles</button><button data-go="login">Orbit Bank Sandbox</button></div>
+    </div>
+    <div class="foot3-mid">
+      <div class="foot3-brand"><a class="brand" href="#" data-scroll="top" aria-label="ConsentPro">${LOGO}</a></div>
+      <div class="foot3-loc"><b><span class="foot3-flag" aria-hidden="true">IN</span> Mumbai (Primary)</b><p>asia-south1 · Multi-Zone Cloud Firestore &amp; KMS Residency, Maharashtra, India</p></div>
+      <div class="foot3-loc"><b><span class="foot3-flag" aria-hidden="true">IN</span> Delhi NCR (DR)</b><p>Disaster Recovery &amp; Sovereign AI Boundary, National Capital Region, India</p></div>
+      <div class="foot3-loc"><b>For Enterprise &amp; DPO</b><div class="foot3-contact"><span>${ic('mail')}dpo@consentpro.in</span><span>${ic('shield')}DPDP Act 2023 · s.5 to s.14</span></div></div>
+    </div>
+    <div class="bt">
+      <div class="bt-l"><span>© 2026 ConsentPro · Team Data Geeks</span><small>DPDP Act 2023 &amp; GDPR · Live Demo</small></div>
+      <div class="bt-c"><strong>Verifiable Consent. Built for India.</strong><small>Powered by Google Gemini &amp; Firebase</small></div>
+      <div class="bt-r"><span>Follow Us:</span><a href="https://github.com/Kuldipgodase07/CosentPro" target="_blank" rel="noopener" aria-label="GitHub Repository"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg></a><a href="#compliance" data-scroll="compliance" aria-label="DPDP Compliance">${ic('shield')}</a><a href="#dev" data-scroll="dev" aria-label="Developer API">${ic('code')}</a></div>
+    </div>
+  </div></footer>`;
     }
     function slidesHTML() {
       const sl = [

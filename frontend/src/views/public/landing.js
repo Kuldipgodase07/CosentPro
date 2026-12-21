@@ -538,27 +538,76 @@ export function landing() {
       <div class="wrap">
         <div class="cols">
           <div>
-            <a class="brand" href="#" data-scroll="top" aria-label="ConsentPro">${LOGO}</a>
-            <p style="margin-top:12px;max-width:34ch">Consent, in your hands. Built for the DPDP Act 2023 and GDPR.</p>
+            <h4>Quick Links</h4>
+            <button data-scroll="top">Home</button>
+            <button data-scroll="audiences">Who It Is For</button>
+            <button data-scroll="how">How It Works</button>
+            <button data-scroll="demo">Live Hash Demo</button>
+            <button data-scroll="pricing">Pricing</button>
+            <button data-scroll="faq">FAQ</button>
           </div>
           <div>
-            <h4>Product</h4>
-            ${[['product', 'Features'], ['how', 'How it works'], ['pricing', 'Pricing']].map(([k, l]) => `<button data-scroll="${k}">${l}</button>`).join('')}
+            <h4>Platform</h4>
+            <button data-scroll="product">Consent Manager</button>
+            <button data-go="login">Gemini AI Studio</button>
+            <button data-go="login">SHA-256 Audit Ledger</button>
+            <button data-go="login">Rights Queue (s.11–14)</button>
+            <button data-scroll="dev">Developer SDK &amp; REST</button>
           </div>
           <div>
             <h4>Compliance</h4>
-            ${[['compliance', 'DPDP and GDPR map'], ['why', 'Enforcement timeline'], ['faq', 'FAQ']].map(([k, l]) => `<button data-scroll="${k}">${l}</button>`).join('')}
+            <button data-scroll="compliance">DPDP Act 2023 Map</button>
+            <button data-scroll="compliance">GDPR Alignment</button>
+            <button data-scroll="why">Enforcement Timeline</button>
+            <button data-scroll="product">Sovereign Gemma AI</button>
           </div>
           <div>
-            <h4>Get started</h4>
-            <button data-go="login">Log in</button>
-            <button data-go="signup">Create account</button>
-            <button data-scroll="dev">Developers</button>
+            <h4>Get Started</h4>
+            <button data-go="login">Log In</button>
+            <button data-go="signup">Create Free Account</button>
+            <button data-go="login">Explore Demo Roles</button>
+            <button data-go="login">Orbit Bank Sandbox</button>
           </div>
         </div>
+
+        <div class="foot3-mid">
+          <div class="foot3-brand">
+            <a class="brand" href="#" data-scroll="top" aria-label="ConsentPro">${LOGO}</a>
+          </div>
+          <div class="foot3-loc">
+            <b><span class="foot3-flag" aria-hidden="true">IN</span> Mumbai (Primary)</b>
+            <p>asia-south1 · Multi-Zone Cloud Firestore &amp; KMS Residency, Maharashtra, India</p>
+          </div>
+          <div class="foot3-loc">
+            <b><span class="foot3-flag" aria-hidden="true">IN</span> Delhi NCR (DR)</b>
+            <p>Disaster Recovery &amp; Sovereign AI Boundary, National Capital Region, India</p>
+          </div>
+          <div class="foot3-loc">
+            <b>For Enterprise &amp; DPO</b>
+            <div class="foot3-contact">
+              <span>${ic('mail')}dpo@consentpro.in</span>
+              <span>${ic('shield')}DPDP Act 2023 · s.5 to s.14</span>
+            </div>
+          </div>
+        </div>
+
         <div class="bt">
-          <span>© 2026 ConsentPro · Built by Team Data Geeks</span>
-          <span>Demo build · sample data only</span>
+          <div class="bt-l">
+            <span>© 2026 ConsentPro · Team Data Geeks</span>
+            <small>DPDP Act 2023 &amp; GDPR · Live Demo</small>
+          </div>
+          <div class="bt-c">
+            <strong>Verifiable Consent. Built for India.</strong>
+            <small>Powered by Google Gemini &amp; Firebase</small>
+          </div>
+          <div class="bt-r">
+            <span>Follow Us:</span>
+            <a href="https://github.com/Kuldipgodase07/CosentPro" target="_blank" rel="noopener" aria-label="GitHub Repository">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+            </a>
+            <a href="#compliance" data-scroll="compliance" aria-label="DPDP Compliance">${ic('shield')}</a>
+            <a href="#dev" data-scroll="dev" aria-label="Developer API">${ic('code')}</a>
+          </div>
         </div>
       </div>
     </footer>
