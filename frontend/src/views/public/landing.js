@@ -47,7 +47,7 @@ export const HERO_SLIDES = [
     lead: 'Withdraw consent in one tap or one spoken sentence. Signed webhooks and our 1-line SDK propagate revocations across API gateways, CRMs, and analytics in seconds.',
     cta1: { label: 'View Developer SDK', act: 'scroll', val: 'dev' },
     cta2: { label: 'Start free', act: 'go', val: 'signup' },
-    img: './hero/hero-slide-4.jpg'
+    img: './hero/hero-slide-4.svg'
   }
 ];
 
