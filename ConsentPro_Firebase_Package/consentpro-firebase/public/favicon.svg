@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="16" fill="#00033D"/>
+  <g transform="translate(32,32) scale(0.88)">
+    <g transform="rotate(0)"><path d="M5,-13 C12,-25 26,-23 29,-9 C22,-15 13,-14 7,-8 Z" fill="#FFCCF2"/></g>
+    <g transform="rotate(45)"><path d="M5,-13 C12,-25 26,-23 29,-9 C22,-15 13,-14 7,-8 Z" fill="#977DFF"/></g>
+    <g transform="rotate(90)"><path d="M5,-13 C12,-25 26,-23 29,-9 C22,-15 13,-14 7,-8 Z" fill="#FFCCF2"/></g>
+    <g transform="rotate(135)"><path d="M5,-13 C12,-25 26,-23 29,-9 C22,-15 13,-14 7,-8 Z" fill="#977DFF"/></g>
+    <g transform="rotate(180)"><path d="M5,-13 C12,-25 26,-23 29,-9 C22,-15 13,-14 7,-8 Z" fill="#FFCCF2"/></g>
+    <g transform="rotate(225)"><path d="M5,-13 C12,-25 26,-23 29,-9 C22,-15 13,-14 7,-8 Z" fill="#977DFF"/></g>
+    <g transform="rotate(270)"><path d="M5,-13 C12,-25 26,-23 29,-9 C22,-15 13,-14 7,-8 Z" fill="#FFCCF2"/></g>
+    <g transform="rotate(315)"><path d="M5,-13 C12,-25 26,-23 29,-9 C22,-15 13,-14 7,-8 Z" fill="#977DFF"/></g>
+  </g>
+  <path d="M27.5 29.5v-3.2a4.5 4.5 0 019 0v3.2" fill="none" stroke="#FFCCF2" stroke-width="2.4" stroke-linecap="round"/>
+  <rect x="25" y="29" width="14" height="11" rx="2.8" fill="#FFCCF2"/>
+  <circle cx="32" cy="33.8" r="1.5" fill="#00033D"/>
+  <path d="M32 34.4v2.8" stroke="#00033D" stroke-width="1.6" stroke-linecap="round"/>
+</svg>

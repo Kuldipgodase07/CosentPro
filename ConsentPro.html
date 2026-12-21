@@ -65,6 +65,11 @@
       --chart-a: var(--c-blue);
       --chart-b: var(--c-night);
       --focus: var(--c-deep);
+      --logo-a: #0033FF;
+      --logo-b: #A896FF;
+      --logo-lock: #00033D;
+      --logo-key: #F2E6EE;
+      --logo-pro: #0033FF;
       --r: 16px;
     }
 
@@ -82,6 +87,11 @@
         --chart-a: var(--c-lilac);
         --chart-b: var(--c-pink);
         --focus: var(--c-pink);
+        --logo-a: #FFCCF2;
+        --logo-b: #977DFF;
+        --logo-lock: #FFCCF2;
+        --logo-key: #00033D;
+        --logo-pro: #FFCCF2;
         color-scheme: dark
       }
     }
@@ -99,6 +109,11 @@
       --chart-a: var(--c-lilac);
       --chart-b: var(--c-pink);
       --focus: var(--c-pink);
+      --logo-a: #FFCCF2;
+      --logo-b: #977DFF;
+      --logo-lock: #FFCCF2;
+      --logo-key: #00033D;
+      --logo-pro: #FFCCF2;
       color-scheme: dark
     }
 
@@ -226,14 +241,26 @@
       letter-spacing: .02em
     }
 
+    .brand .cp-pro {
+      font-weight: 700;
+      color: var(--logo-pro)
+    }
+
+    .aul .brand {
+      --logo-a: #FFCCF2;
+      --logo-b: #977DFF;
+      --logo-lock: #FFCCF2;
+      --logo-key: #00033D;
+      --logo-pro: #FFCCF2;
+      color: #FFFFFF
+    }
+
     .logo {
-      width: 34px;
-      height: 34px;
-      border-radius: 11px;
-      background: linear-gradient(150deg, var(--c-lilac), var(--c-blue) 55%, var(--c-deep));
+      width: 36px;
+      height: 36px;
       display: grid;
       place-items: center;
-      color: var(--c-mist)
+      flex: none
     }
 
     .spacer {
@@ -5672,7 +5699,7 @@ curl -X POST https://api.consentpro.example/v1/verify \\
       { num: '03 / 04', short: 'SHA-256 Audit Ledger', tag: 'Verify, Do Not Trust', title: 'Tamper-Evident <b>SHA-256</b> Audit Ledger for Regulators.', lead: 'Every consent grant, revocation, and verification is cryptographically hash-chained. Edit a single record and every subsequent hash breaks instantaneously.', cta1: { label: 'Test Live Hash Demo', act: 'scroll', val: 'demo' }, cta2: { label: 'Open Auditor View', act: 'go', val: 'login' }, img: './frontend/public/hero/hero-slide-3.jpg' },
       { num: '04 / 04', short: 'Sub-3s Enterprise Sync', tag: '2.6 s Revocation · India Residency', title: 'Sub-3s Revocation Across <b>Every Connected System</b>.', lead: 'Withdraw consent in one tap or one spoken sentence. Signed webhooks and our 1-line SDK propagate revocations across API gateways, CRMs, and analytics in seconds.', cta1: { label: 'View Developer SDK', act: 'scroll', val: 'dev' }, cta2: { label: 'Start free', act: 'go', val: 'signup' }, img: './frontend/public/hero/hero-slide-4.jpg' }
     ];
-    const LOGO = `<span class="logo"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M8.7 12l2.4 2.4 4.2-4.6"/></svg></span>`;
+    const LOGO = `<span class="logo"><svg viewBox="0 0 64 64" width="34" height="34" aria-hidden="true"><g transform="translate(32,32)"><g transform="rotate(0)"><path d="M5,-13 C12,-25 26,-23 29,-9 C22,-15 13,-14 7,-8 Z" fill="var(--logo-a)"/></g><g transform="rotate(45)"><path d="M5,-13 C12,-25 26,-23 29,-9 C22,-15 13,-14 7,-8 Z" fill="var(--logo-b)"/></g><g transform="rotate(90)"><path d="M5,-13 C12,-25 26,-23 29,-9 C22,-15 13,-14 7,-8 Z" fill="var(--logo-a)"/></g><g transform="rotate(135)"><path d="M5,-13 C12,-25 26,-23 29,-9 C22,-15 13,-14 7,-8 Z" fill="var(--logo-b)"/></g><g transform="rotate(180)"><path d="M5,-13 C12,-25 26,-23 29,-9 C22,-15 13,-14 7,-8 Z" fill="var(--logo-a)"/></g><g transform="rotate(225)"><path d="M5,-13 C12,-25 26,-23 29,-9 C22,-15 13,-14 7,-8 Z" fill="var(--logo-b)"/></g><g transform="rotate(270)"><path d="M5,-13 C12,-25 26,-23 29,-9 C22,-15 13,-14 7,-8 Z" fill="var(--logo-a)"/></g><g transform="rotate(315)"><path d="M5,-13 C12,-25 26,-23 29,-9 C22,-15 13,-14 7,-8 Z" fill="var(--logo-b)"/></g></g><path d="M27 29v-3.5a5 5 0 0110 0V29" fill="none" stroke="var(--logo-lock)" stroke-width="2.6" stroke-linecap="round"/><rect x="24" y="28.5" width="16" height="12.5" rx="3" fill="var(--logo-lock)"/><circle cx="32" cy="33.8" r="1.7" fill="var(--logo-key)"/><path d="M32 34.5v3.2" stroke="var(--logo-key)" stroke-width="1.8" stroke-linecap="round"/></svg></span>`;
     const HTABS = ['Data principal', 'DPO', 'Auditor'];
     const HSTAT = ['Consent recorded · receipt signed in 0.2 s', 'Revocation reached 4 systems in 2.6 s'];
     function heroPanel(i) {
@@ -5704,7 +5731,7 @@ curl -X POST https://api.consentpro.example/v1/verify \\
       const u = S.user, d1 = daysTo(2027, 5, 14), now = Date.now();
       const mil = [['14 Nov 2025', 'Rules notified', 'Data Protection Board constituted. The Rules were published.', new Date(2025, 10, 14)], ['14 Nov 2026', 'Consent Managers', 'Consent Manager registration and Board provisions apply.', new Date(2026, 10, 14)], ['14 May 2027', 'Main duties', 'Notice, consent, security, breach and rights duties apply in full.', new Date(2027, 4, 14)]];
       const cur = mil.findLastIndex ? mil.findLastIndex(m => m[3] <= now) : 0;
-      return `<nav class="lnav" id="lnav"><div class="wrap"><a class="brand" href="#" data-scroll="top">${LOGO}<span>ConsentPro</span></a>
+      return `<nav class="lnav" id="lnav"><div class="wrap"><a class="brand" href="#" data-scroll="top">${LOGO}<span>Consent<b class="cp-pro">Pro</b></span></a>
     <div class="links">${[['product', 'Product'], ['audiences', 'Who it is for'], ['how', 'How it works'], ['compliance', 'Compliance'], ['dev', 'Developers'], ['pricing', 'Pricing'], ['faq', 'FAQ']].map(([k, l]) => `<button data-scroll="${k}" data-spy="${k}">${l}</button>`).join('')}</div><span class="spacer" style="flex:1"></span>
     <button class="iconbtn" data-act="theme" aria-label="Change theme">${ic(S.theme === 'dark' ? 'moon' : S.theme === 'light' ? 'sun' : 'auto')}</button>
     ${u ? `<button class="btn btn--p" data-go="${roleHome()}">Open dashboard</button>` : `<button class="btn hide-m" data-go="login">Log in</button><button class="btn btn--p hide-m" data-go="signup">Get started</button>`}
@@ -5759,7 +5786,7 @@ curl -X POST https://api.consentpro.example/v1/verify \\
     ${[['Phase 1', 'Core consent manager', ['Receipts and purpose binding', 'Granular revocation', 'Hash-chained audit log']], ['Phase 2', 'SDKs and interoperability', ['Web, Android, iOS SDKs', 'Receipt, FHIR and OIDC suites', 'Rights-request workflows']], ['Phase 3', 'Scale and sovereignty', ['Sovereign Gemma mode', '22-language notices', 'Regulator-ready reporting']]].map(p => `<div class="card phase"><div class="n">${p[0]}</div><h3>${p[1]}</h3><ul>${p[2].map(x => `<li>${x}</li>`).join('')}</ul></div>`).join('')}</div></div></section>
   <section class="sect" id="faq"><div class="wrap rv"><div class="eyebrow">FAQ</div><h2>Straight answers.</h2><div style="margin-top:32px;max-width:820px">${FAQ.map(f => `<details class="q"><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('')}</div></div></section>
   <section class="sect" style="padding-top:0"><div class="wrap rv"><div class="cta"><h2>Give your users a say. Give your auditors proof.</h2><div class="row" style="justify-content:center;margin-top:28px"><button class="btn btn--r btn--xl" data-go="signup">Create a free account</button><button class="btn btn--ghost btn--xl" data-go="login">Explore with demo accounts</button></div></div></div></section>
-  <footer class="foot3"><div class="wrap"><div class="cols"><div><a class="brand" href="#" data-scroll="top">${LOGO}<span>ConsentPro</span></a><p style="margin-top:12px;max-width:34ch">Consent, in your hands. Built for the DPDP Act 2023 and GDPR.</p></div>
+  <footer class="foot3"><div class="wrap"><div class="cols"><div><a class="brand" href="#" data-scroll="top">${LOGO}<span>Consent<b class="cp-pro">Pro</b></span></a><p style="margin-top:12px;max-width:34ch">Consent, in your hands. Built for the DPDP Act 2023 and GDPR.</p></div>
     <div><h4>Product</h4>${[['product', 'Features'], ['how', 'How it works'], ['pricing', 'Pricing']].map(([k, l]) => `<button data-scroll="${k}">${l}</button>`).join('')}</div>
     <div><h4>Compliance</h4>${[['compliance', 'DPDP and GDPR map'], ['why', 'Enforcement timeline'], ['faq', 'FAQ']].map(([k, l]) => `<button data-scroll="${k}">${l}</button>`).join('')}</div>
     <div><h4>Get started</h4><button data-go="login">Log in</button><button data-go="signup">Create account</button><button data-scroll="dev">Developers</button></div></div>
@@ -5774,14 +5801,14 @@ curl -X POST https://api.consentpro.example/v1/verify \\
       return sl.map((s, i) => `<div class="slide ${S.slide === i ? 'on' : ''}" data-sl="${i}">${s[0]}<div class="cap">${s[1]}</div></div>`).join('');
     }
     function authSide() {
-      return `<div class="aul"><i class="blob b1"></i><i class="blob b2"></i><a class="brand" href="#" data-go="home" style="color:inherit">${LOGO}<span>ConsentPro</span></a>
+      return `<div class="aul"><i class="blob b1"></i><i class="blob b2"></i><a class="brand" href="#" data-go="home" style="color:inherit">${LOGO}<span>Consent<b class="cp-pro">Pro</b></span></a>
     <div><h2>Consent that holds up in front of a <b>regulator</b>.</h2><div class="slides" id="slides" style="margin-top:28px">${slidesHTML()}</div><div class="dots" id="dots" style="margin-top:18px">${[0, 1, 2].map(i => `<button class="${S.slide === i ? 'on' : ''}" data-slide="${i}" aria-label="Slide ${i + 1}"></button>`).join('')}</div></div>
     <div class="bd"><span>${ic('shield')}DPDP Act 2023</span><span>${ic('globe')}GDPR aligned</span><span>${ic('lock')}Hosted in India regions</span></div></div>`;
     }
     const ROLEINFO = { principal: ['user', 'My consents and rights'], dpo: ['shield', 'Compliance command centre'], dev: ['code', 'API, SDK and keys'], auditor: ['ledger', 'Ledger and evidence'], admin: ['users', 'Team and settings'] };
     const pwField = (id, label, ac) => `<label class="field" for="${id}">${label}<span class="pwf"><input id="${id}" type="password" autocomplete="${ac}"><button type="button" data-pw="toggle" aria-label="Show password">Show</button></span></label>`;
     function authView() {
-      const su = S.route === 'signup', brandTop = `<a class="brand" href="#" data-go="home">${LOGO}<span>ConsentPro</span></a>`;
+      const su = S.route === 'signup', brandTop = `<a class="brand" href="#" data-go="home">${LOGO}<span>Consent<b class="cp-pro">Pro</b></span></a>`;
       const switcher = `<div class="sw3" role="tablist"><button role="tab" aria-selected="${!su}" data-go="login">Log in</button><button role="tab" aria-selected="${su}" data-go="signup">Sign up</button></div>`;
       const top = `<div class="top">${brandTop}<a href="#" data-go="home" style="font-size:13px;color:var(--ink-2)">← Back to site</a></div>`;
       const err = S.authErr ? `<div class="field"><span class="err" role="alert">${S.authErr}</span></div>` : '';

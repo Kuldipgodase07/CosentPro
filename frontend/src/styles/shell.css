@@ -47,14 +47,24 @@ body::before {
   margin-top: 2px;
   letter-spacing: .02em;
 }
+.brand .cp-pro {
+  font-weight: 700;
+  color: var(--logo-pro);
+}
+.aul .brand {
+  --logo-a: #FFCCF2;
+  --logo-b: #977DFF;
+  --logo-lock: #FFCCF2;
+  --logo-key: #00033D;
+  --logo-pro: #FFCCF2;
+  color: #FFFFFF;
+}
 .logo {
-  width: 34px;
-  height: 34px;
-  border-radius: 11px;
-  background: linear-gradient(150deg, var(--c-lilac), var(--c-blue) 55%, var(--c-deep));
+  width: 36px;
+  height: 36px;
   display: grid;
   place-items: center;
-  color: var(--c-mist);
+  flex: none;
 }
 .spacer {
   flex: 1;

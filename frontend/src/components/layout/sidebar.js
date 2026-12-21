@@ -39,7 +39,7 @@ export function sidebar(routes, canFn) {
       <div class="sb-top">
         <a class="brand" href="#" data-go="home" aria-label="ConsentPro">
           ${LOGO}
-          <span>ConsentPro</span>
+          <span>Consent<b class="cp-pro">Pro</b></span>
         </a>
         <button class="iconbtn hide-m" data-act="rail" aria-label="Collapse sidebar" title="Collapse sidebar" style="width:34px;height:34px">
           ${ic('panel')}

@@ -24,6 +24,11 @@
   --chart-a: var(--c-blue);
   --chart-b: var(--c-night);
   --focus: var(--c-deep);
+  --logo-a: #0033FF;
+  --logo-b: #A896FF;
+  --logo-lock: #00033D;
+  --logo-key: #F2E6EE;
+  --logo-pro: #0033FF;
   --r: 16px;
   color-scheme: light;
   box-sizing: border-box;
@@ -45,6 +50,11 @@
     --chart-a: var(--c-lilac);
     --chart-b: var(--c-pink);
     --focus: var(--c-pink);
+    --logo-a: #FFCCF2;
+    --logo-b: #977DFF;
+    --logo-lock: #FFCCF2;
+    --logo-key: #00033D;
+    --logo-pro: #FFCCF2;
     color-scheme: dark;
   }
 }
@@ -62,6 +72,11 @@
   --chart-a: var(--c-lilac);
   --chart-b: var(--c-pink);
   --focus: var(--c-pink);
+  --logo-a: #FFCCF2;
+  --logo-b: #977DFF;
+  --logo-lock: #FFCCF2;
+  --logo-key: #00033D;
+  --logo-pro: #FFCCF2;
   color-scheme: dark;
 }
 
