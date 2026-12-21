@@ -1166,15 +1166,10 @@
   font-size: 14px;
   margin-bottom: 8px;
 }
-.foot3-flag {
-  display: inline-grid;
-  place-items: center;
-  font-size: 10px;
-  font-weight: 700;
-  padding: 2px 5px;
-  border-radius: 4px;
-  background: var(--accent-soft);
-  color: var(--accent);
+.foot3-flag-svg {
+  border-radius: 3px;
+  box-shadow: 0 1px 3px rgba(0, 3, 61, .2);
+  flex: none;
 }
 .foot3-loc p {
   font-size: 13px;
@@ -1238,16 +1233,14 @@
 .foot3 .bt-r a {
   display: inline-grid;
   place-items: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 8px;
+  width: 28px;
+  height: 28px;
   color: var(--ink-2);
-  border: 1px solid var(--line);
-  transition: all .15s;
+  transition: color .15s, transform .15s;
 }
 .foot3 .bt-r a:hover {
   color: var(--accent);
-  border-color: var(--accent);
+  transform: translateY(-1px);
 }
 .copyb {
   position: absolute;
