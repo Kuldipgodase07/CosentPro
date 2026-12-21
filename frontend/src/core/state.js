@@ -141,6 +141,7 @@ export const S = {
   demo: { a: true, b: false, c: false },
   ltab: 'web',
   heroTab: 0,
+  heroSlide: 0,
   aud: 0,
   menu: false,
   slide: 0,

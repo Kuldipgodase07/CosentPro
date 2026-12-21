@@ -8,8 +8,48 @@ import { FEATS, STEPS, FAQ, SNIP, ROLES } from '../../core/constants.js';
 import { ic, LOGO } from '../../components/icons.js';
 import { ring } from '../../components/ui/charts.js';
 
-export const HTABS = ['Data principal', 'DPO', 'Auditor'];
-export const HSTAT = ['Consent recorded · receipt signed in 0.2 s', 'Revocation reached 4 systems in 2.6 s'];
+export const HERO_SLIDES = [
+  {
+    num: '01 / 04',
+    short: 'Verifiable Consent & DPDP',
+    tag: 'DPDP Act 2023 Aligned',
+    title: 'Verifiable Consent. Built for the <b>DPDP Act 2023</b>.',
+    lead: 'One place for every person to manage what they agreed to. An SDK, an API and a tamper-evident audit trail for the teams that must answer to a regulator.',
+    cta1: { label: 'Start free', act: 'go', val: 'signup' },
+    cta2: { label: 'Explore the live demo', act: 'go', val: 'login' },
+    img: './hero/hero-slide-1.jpg'
+  },
+  {
+    num: '02 / 04',
+    short: 'Gemini AI Notice Studio',
+    tag: 'Powered by Google Gemini 3.5',
+    title: 'AI-Powered <b>DPDP Notice</b> Analysis & Multilingual Cards.',
+    lead: 'Paste any privacy notice. Gemini scores nine DPDP Act obligations in real time and translates plain-language consent cards into English, Hindi, Tamil, and Bengali.',
+    cta1: { label: 'Try Gemini Studio', act: 'go', val: 'login' },
+    cta2: { label: 'How it works', act: 'scroll', val: 'how' },
+    img: './hero/hero-slide-2.jpg'
+  },
+  {
+    num: '03 / 04',
+    short: 'SHA-256 Audit Ledger',
+    tag: 'Verify, Do Not Trust',
+    title: 'Tamper-Evident <b>SHA-256</b> Audit Ledger for Regulators.',
+    lead: 'Every consent grant, revocation, and verification is cryptographically hash-chained. Edit a single record and every subsequent hash breaks instantaneously.',
+    cta1: { label: 'Test Live Hash Demo', act: 'scroll', val: 'demo' },
+    cta2: { label: 'Open Auditor View', act: 'go', val: 'login' },
+    img: './hero/hero-slide-3.jpg'
+  },
+  {
+    num: '04 / 04',
+    short: 'Sub-3s Enterprise Sync',
+    tag: '2.6 s Revocation · India Residency',
+    title: 'Sub-3s Revocation Across <b>Every Connected System</b>.',
+    lead: 'Withdraw consent in one tap or one spoken sentence. Signed webhooks and our 1-line SDK propagate revocations across API gateways, CRMs, and analytics in seconds.',
+    cta1: { label: 'View Developer SDK', act: 'scroll', val: 'dev' },
+    cta2: { label: 'Start free', act: 'go', val: 'signup' },
+    img: './hero/hero-slide-4.jpg'
+  }
+];
 
 export function heroPanel(i) {
   const on = k => S.hero[k];
@@ -215,32 +255,48 @@ export function landing() {
       </div>
     </nav>
 
-    <section class="h3">
-      <i class="blob b1"></i>
-      <i class="blob b2"></i>
-      <div class="grid"></div>
-      <div class="wrap">
-        <div>
-          <span class="tag"><i></i>DPDP Act 2023 Aligned</span>
-          <h1>Verifiable Consent. Built for the <b>DPDP Act 2023</b>.</h1>
-          <p class="lead">One place for every person to manage what they agreed to. An SDK, an API and a tamper-evident audit trail for the teams that must answer to a regulator.</p>
-          <div class="row" style="margin-top:32px">
-            <button class="btn btn--r btn--xl" data-go="signup">Start free</button>
-            <button class="btn btn--ghost btn--xl" data-go="login">Explore the live demo</button>
-          </div>
-          <div class="badges">
-            <span>${ic('shield')}DPDP Act 2023</span>
-            <span>${ic('globe')}GDPR aligned</span>
-            <span>${ic('lock')}India data residency</span>
-          </div>
-        </div>
+    <section class="h3 h3-slider" id="hero-slider">
+      <div class="h3-slides" id="h3slides">
+        ${HERO_SLIDES.map((sl, i) => `
+          <article class="h3-slide ${S.heroSlide === i ? 'on' : ''}" data-hs="${i}" aria-hidden="${S.heroSlide !== i}">
+            <div class="h3-bg" style="background-image:url('${sl.img}')"></div>
+            <div class="h3-scrim"></div>
+            <div class="wrap">
+              <div class="h3-copy">
+                <span class="tag"><i></i>${sl.tag}</span>
+                <h1>${sl.title}</h1>
+                <p class="lead">${sl.lead}</p>
+                <div class="row" style="margin-top:32px">
+                  <button class="btn btn--r btn--xl" data-${sl.cta1.act}="${sl.cta1.val}">${sl.cta1.label}</button>
+                  <button class="btn btn--ghost btn--xl" data-${sl.cta2.act}="${sl.cta2.val}">${sl.cta2.label}</button>
+                </div>
+                <div class="badges">
+                  <span>${ic('shield')}DPDP Act 2023</span>
+                  <span>${ic('globe')}GDPR aligned</span>
+                  <span>${ic('lock')}India data residency</span>
+                </div>
+              </div>
+            </div>
+          </article>
+        `).join('')}
+      </div>
 
-        <div class="show">
-          <div class="tabs3" role="tablist" aria-label="Product preview">
-            ${HTABS.map((t, i) => `<button role="tab" aria-selected="${S.heroTab === i}" data-htab="${i}">${t}</button>`).join('')}
-          </div>
-          <div id="hpanel">${heroPanel(S.heroTab)}</div>
-          <div class="hnote">Interactive preview · sample data</div>
+      <button class="h3-arrow prev" type="button" data-hslide="prev" aria-label="Previous slide">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <button class="h3-arrow next" type="button" data-hslide="next" aria-label="Next slide">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+
+      <div class="h3-prog" role="tablist" aria-label="Hero slides">
+        <div class="h3-prog-in">
+          ${HERO_SLIDES.map((sl, i) => `
+            <button type="button" class="h3-ptab ${S.heroSlide === i ? 'on' : ''}" role="tab" aria-selected="${S.heroSlide === i}" data-hslide="${i}">
+              <span class="h3-bar"><i></i></span>
+              <span class="h3-num mono">${sl.num}</span>
+              <span class="h3-lbl">${sl.short}</span>
+            </button>
+          `).join('')}
         </div>
       </div>
 
@@ -548,21 +604,47 @@ export function afterPublic() {
 
   clearInterval(v4t);
   v4t = setInterval(() => {
-    if (S.route === 'home' && !S.heroHold && !document.hidden) {
-      S.heroTab = (S.heroTab + 1) % 3;
-      setHero();
+    if (S.route === 'home' && !document.hidden) {
+      setHeroSlide((S.heroSlide + 1) % HERO_SLIDES.length);
     }
     if (S.route === 'login' || S.route === 'signup') {
       if (!S.slideHold && $('#slides')) setSlide((S.slide + 1) % 3);
     }
-  }, 5500);
+  }, 6000);
+}
+
+export function setHeroSlide(i, resetTimer = false) {
+  const n = HERO_SLIDES.length;
+  S.heroSlide = ((i % n) + n) % n;
+  $$('.h3-slide').forEach((el, idx) => {
+    const active = idx === S.heroSlide;
+    el.classList.toggle('on', active);
+    el.setAttribute('aria-hidden', String(!active));
+  });
+  $$('.h3-ptab').forEach((el, idx) => {
+    const active = idx === S.heroSlide;
+    el.classList.toggle('on', active);
+    el.setAttribute('aria-selected', String(active));
+    // Restart progress bar CSS animation cleanly
+    const bar = el.querySelector('.h3-bar i');
+    if (bar && active) {
+      bar.style.animation = 'none';
+      void bar.offsetWidth;
+      bar.style.animation = '';
+    }
+  });
+  if (resetTimer) {
+    clearInterval(v4t);
+    v4t = setInterval(() => {
+      if (S.route === 'home' && !document.hidden) {
+        setHeroSlide((S.heroSlide + 1) % HERO_SLIDES.length);
+      }
+    }, 6000);
+  }
 }
 
 export function setHero() {
-  const p = $('#hpanel');
-  if (!p) return;
-  p.innerHTML = heroPanel(S.heroTab);
-  $$('[data-htab]').forEach(b => b.setAttribute('aria-selected', +b.dataset.htab === S.heroTab));
+  setHeroSlide(S.heroSlide);
 }
 
 export function setSlide(i) {

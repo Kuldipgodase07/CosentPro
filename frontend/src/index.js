@@ -20,7 +20,7 @@ import { openNotifs, closeDrawer } from './components/ui/drawer.js';
 import { openCmd, closeCmd, drawCmd, navigateCmd, executeCmd, cmdList, cmdSel } from './components/ui/command-palette.js';
 import { openUserMenu, closePop } from './components/ui/user-menu.js';
 
-import { setHero, setSlide, countUp, setDemoHash, demoHTML, stageHTML } from './views/public/landing.js';
+import { setHero, setHeroSlide, HERO_SLIDES, setSlide, countUp, setDemoHash, demoHTML, stageHTML } from './views/public/landing.js';
 import { pwField } from './views/public/auth.js';
 import { handleChat, stage, say } from './views/citizen/assistant.js';
 import { obligations } from './views/dpo/dashboard.js';
@@ -148,7 +148,7 @@ async function copyText(text, msg) {
    Global Event Handlers & Delegation
    ========================================================================== */
 document.addEventListener('click', async ev => {
-  const t = ev.target.closest('[data-go],[data-scroll],[data-act],[data-filter],[data-lang],[data-tab],[data-step],[data-ltab],[data-rf],[data-stype],[data-cmd],[data-htab],[data-aud],[data-hv],[data-menu],[data-pw],[data-slide],[data-otpfill],[data-copycode],[data-aitab],[data-airun],[data-ailang],[data-aisample],[data-aimk],[data-fs],[data-copyrules],.scrim');
+  const t = ev.target.closest('[data-go],[data-scroll],[data-act],[data-filter],[data-lang],[data-tab],[data-step],[data-ltab],[data-rf],[data-stype],[data-cmd],[data-htab],[data-hslide],[data-aud],[data-hv],[data-menu],[data-pw],[data-slide],[data-otpfill],[data-copycode],[data-aitab],[data-airun],[data-ailang],[data-aisample],[data-aimk],[data-fs],[data-copyrules],.scrim');
 
   if (!ev.target.closest('#pop') && !(t && t.dataset.act === 'umenu')) {
     closePop();
@@ -244,6 +244,10 @@ document.addEventListener('click', async ev => {
   }
 
   // Interactive showcase
+  if (d.hslide !== undefined) {
+    const next = d.hslide === 'prev' ? S.heroSlide - 1 : d.hslide === 'next' ? S.heroSlide + 1 : +d.hslide;
+    return setHeroSlide(next, true);
+  }
   if (d.htab !== undefined) {
     S.heroTab = +d.htab;
     S.heroHold = true;
