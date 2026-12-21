@@ -618,10 +618,20 @@
       font-weight: 600
     }
     .lnav .btn--p, .mm .btn--p {
-      background: linear-gradient(135deg, var(--c-pink) 0%, #D4B2FF 55%, var(--c-lilac) 100%);
-      color: var(--c-night);
+      background: linear-gradient(135deg, var(--c-blue) 0%, var(--c-deep) 100%);
+      color: var(--c-mist);
       border-color: transparent;
       font-weight: 600
+    }
+    :root[data-theme="dark"] .lnav .btn--p, :root[data-theme="dark"] .mm .btn--p {
+      background: linear-gradient(135deg, var(--c-pink) 0%, #D4B2FF 55%, var(--c-lilac) 100%);
+      color: var(--c-night)
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) .lnav .btn--p, :root:not([data-theme="light"]) .mm .btn--p {
+        background: linear-gradient(135deg, var(--c-pink) 0%, #D4B2FF 55%, var(--c-lilac) 100%);
+        color: var(--c-night)
+      }
     }
 
     .btn--sm {
