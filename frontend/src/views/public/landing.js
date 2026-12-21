@@ -37,7 +37,7 @@ export const HERO_SLIDES = [
     lead: 'Every consent grant, revocation, and verification is cryptographically hash-chained. Edit a single record and every subsequent hash breaks instantaneously.',
     cta1: { label: 'Test Live Hash Demo', act: 'scroll', val: 'demo' },
     cta2: { label: 'Open Auditor View', act: 'go', val: 'login' },
-    img: './hero/hero-slide-3.jpg'
+    img: './hero/hero-slide-3.svg'
   },
   {
     num: '04 / 04',
