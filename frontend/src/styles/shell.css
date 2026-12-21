@@ -48,10 +48,9 @@ body::before {
   letter-spacing: .02em;
 }
 .brand-img {
-  height: 38px;
+  height: 36px;
   width: auto;
   display: block;
-  border-radius: 8px;
   object-fit: contain;
 }
 .brand-dark { display: none; }
@@ -64,11 +63,10 @@ body::before {
 .aul .brand-light { display: none !important; }
 .aul .brand-dark { display: block !important; }
 .app.rail .sb-top .brand .brand-img {
-  width: 42px;
+  width: 36px;
   height: 36px;
   object-fit: cover;
-  object-position: 17% 50%;
-  border-radius: 8px;
+  object-position: left center;
 }
 .spacer {
   flex: 1;

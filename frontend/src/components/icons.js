@@ -51,4 +51,4 @@ export const ICONS = {
 };
 
 export const ic = (n, c = '') => `<svg class="ic ${c}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n] || ''}</svg>`;
-export const LOGO = `<img class="brand-img brand-light" src="./brand/logo-light.jpg" alt="ConsentPro"><img class="brand-img brand-dark" src="./brand/logo-dark.jpg" alt="ConsentPro">`;
+export const LOGO = `<img class="brand-img brand-light" src="./brand/logo-light.png" alt="ConsentPro"><img class="brand-img brand-dark" src="./brand/logo-dark.png" alt="ConsentPro">`;

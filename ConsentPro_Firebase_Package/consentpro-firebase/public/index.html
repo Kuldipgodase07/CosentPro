@@ -225,10 +225,9 @@
     }
 
     .brand-img {
-      height: 38px;
+      height: 36px;
       width: auto;
       display: block;
-      border-radius: 8px;
       object-fit: contain
     }
     .brand-dark { display: none }
@@ -240,7 +239,7 @@
     :root[data-theme="dark"] .brand-dark { display: block }
     .aul .brand-light { display: none !important }
     .aul .brand-dark { display: block !important }
-    .app.rail .sb-top .brand .brand-img { width: 42px; height: 36px; object-fit: cover; object-position: 17% 50%; border-radius: 8px }
+    .app.rail .sb-top .brand .brand-img { width: 36px; height: 36px; object-fit: cover; object-position: left center }
 
     .spacer {
       flex: 1
@@ -5684,7 +5683,7 @@ curl -X POST https://api.consentpro.example/v1/verify \\
       { num: '03 / 04', short: 'SHA-256 Audit Ledger', tag: 'Verify, Do Not Trust', title: 'Tamper-Evident <b>SHA-256</b> Audit Ledger for Regulators.', lead: 'Every consent grant, revocation, and verification is cryptographically hash-chained. Edit a single record and every subsequent hash breaks instantaneously.', cta1: { label: 'Test Live Hash Demo', act: 'scroll', val: 'demo' }, cta2: { label: 'Open Auditor View', act: 'go', val: 'login' }, img: './hero/hero-slide-3.jpg' },
       { num: '04 / 04', short: 'Sub-3s Enterprise Sync', tag: '2.6 s Revocation · India Residency', title: 'Sub-3s Revocation Across <b>Every Connected System</b>.', lead: 'Withdraw consent in one tap or one spoken sentence. Signed webhooks and our 1-line SDK propagate revocations across API gateways, CRMs, and analytics in seconds.', cta1: { label: 'View Developer SDK', act: 'scroll', val: 'dev' }, cta2: { label: 'Start free', act: 'go', val: 'signup' }, img: './hero/hero-slide-4.jpg' }
     ];
-    const LOGO = `<img class="brand-img brand-light" src="./brand/logo-light.jpg" alt="ConsentPro"><img class="brand-img brand-dark" src="./brand/logo-dark.jpg" alt="ConsentPro">`;
+    const LOGO = `<img class="brand-img brand-light" src="./brand/logo-light.png" alt="ConsentPro"><img class="brand-img brand-dark" src="./brand/logo-dark.png" alt="ConsentPro">`;
     const HTABS = ['Data principal', 'DPO', 'Auditor'];
     const HSTAT = ['Consent recorded · receipt signed in 0.2 s', 'Revocation reached 4 systems in 2.6 s'];
     function heroPanel(i) {
