@@ -51,19 +51,4 @@ export const ICONS = {
 };
 
 export const ic = (n, c = '') => `<svg class="ic ${c}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n] || ''}</svg>`;
-export const LOGO = `<span class="logo"><svg viewBox="0 0 64 64" width="34" height="34" aria-hidden="true">
-  <g transform="translate(32,32)">
-    <g transform="rotate(0)"><path d="M5,-13 C12,-25 26,-23 29,-9 C22,-15 13,-14 7,-8 Z" fill="var(--logo-a)"/></g>
-    <g transform="rotate(45)"><path d="M5,-13 C12,-25 26,-23 29,-9 C22,-15 13,-14 7,-8 Z" fill="var(--logo-b)"/></g>
-    <g transform="rotate(90)"><path d="M5,-13 C12,-25 26,-23 29,-9 C22,-15 13,-14 7,-8 Z" fill="var(--logo-a)"/></g>
-    <g transform="rotate(135)"><path d="M5,-13 C12,-25 26,-23 29,-9 C22,-15 13,-14 7,-8 Z" fill="var(--logo-b)"/></g>
-    <g transform="rotate(180)"><path d="M5,-13 C12,-25 26,-23 29,-9 C22,-15 13,-14 7,-8 Z" fill="var(--logo-a)"/></g>
-    <g transform="rotate(225)"><path d="M5,-13 C12,-25 26,-23 29,-9 C22,-15 13,-14 7,-8 Z" fill="var(--logo-b)"/></g>
-    <g transform="rotate(270)"><path d="M5,-13 C12,-25 26,-23 29,-9 C22,-15 13,-14 7,-8 Z" fill="var(--logo-a)"/></g>
-    <g transform="rotate(315)"><path d="M5,-13 C12,-25 26,-23 29,-9 C22,-15 13,-14 7,-8 Z" fill="var(--logo-b)"/></g>
-  </g>
-  <path d="M27 29v-3.5a5 5 0 0110 0V29" fill="none" stroke="var(--logo-lock)" stroke-width="2.6" stroke-linecap="round"/>
-  <rect x="24" y="28.5" width="16" height="12.5" rx="3" fill="var(--logo-lock)"/>
-  <circle cx="32" cy="33.8" r="1.7" fill="var(--logo-key)"/>
-  <path d="M32 34.5v3.2" stroke="var(--logo-key)" stroke-width="1.8" stroke-linecap="round"/>
-</svg></span>`;
+export const LOGO = `<img class="brand-img brand-light" src="./brand/logo-light.jpg" alt="ConsentPro"><img class="brand-img brand-dark" src="./brand/logo-dark.jpg" alt="ConsentPro">`;

@@ -47,24 +47,28 @@ body::before {
   margin-top: 2px;
   letter-spacing: .02em;
 }
-.brand .cp-pro {
-  font-weight: 700;
-  color: var(--logo-pro);
+.brand-img {
+  height: 38px;
+  width: auto;
+  display: block;
+  border-radius: 8px;
+  object-fit: contain;
 }
-.aul .brand {
-  --logo-a: #FFCCF2;
-  --logo-b: #977DFF;
-  --logo-lock: #FFCCF2;
-  --logo-key: #00033D;
-  --logo-pro: #FFCCF2;
-  color: #FFFFFF;
+.brand-dark { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .brand-light { display: none; }
+  :root:not([data-theme="light"]) .brand-dark { display: block; }
 }
-.logo {
-  width: 36px;
+:root[data-theme="dark"] .brand-light { display: none; }
+:root[data-theme="dark"] .brand-dark { display: block; }
+.aul .brand-light { display: none !important; }
+.aul .brand-dark { display: block !important; }
+.app.rail .sb-top .brand .brand-img {
+  width: 42px;
   height: 36px;
-  display: grid;
-  place-items: center;
-  flex: none;
+  object-fit: cover;
+  object-position: 17% 50%;
+  border-radius: 8px;
 }
 .spacer {
   flex: 1;

@@ -29,9 +29,8 @@ export function authSide() {
     <div class="aul">
       <i class="blob b1"></i>
       <i class="blob b2"></i>
-      <a class="brand" href="#" data-go="home" style="color:inherit">
+      <a class="brand" href="#" data-go="home" aria-label="ConsentPro" style="color:inherit">
         ${LOGO}
-        <span>Consent<b class="cp-pro">Pro</b></span>
       </a>
       <div>
         <h2>Consent that holds up in front of a <b>regulator</b>.</h2>
@@ -61,7 +60,7 @@ export const pwField = (id, label, ac) => `
 
 export function authView() {
   const su = S.route === 'signup';
-  const brandTop = `<a class="brand" href="#" data-go="home">${LOGO}<span>Consent<b class="cp-pro">Pro</b></span></a>`;
+  const brandTop = `<a class="brand" href="#" data-go="home" aria-label="ConsentPro">${LOGO}</a>`;
   const switcher = `
     <div class="sw3" role="tablist">
       <button role="tab" aria-selected="${!su}" data-go="login">Log in</button>

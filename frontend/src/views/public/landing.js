@@ -227,9 +227,8 @@ export function landing() {
   return `
     <nav class="lnav" id="lnav">
       <div class="wrap">
-        <a class="brand" href="#" data-scroll="top">
+        <a class="brand" href="#" data-scroll="top" aria-label="ConsentPro">
           ${LOGO}
-          <span>Consent<b class="cp-pro">Pro</b></span>
         </a>
         <div class="links">
           ${[['product', 'Product'], ['audiences', 'Who it is for'], ['how', 'How it works'], ['compliance', 'Compliance'], ['dev', 'Developers'], ['pricing', 'Pricing'], ['faq', 'FAQ']].map(([k, l]) => `<button data-scroll="${k}" data-spy="${k}">${l}</button>`).join('')}
@@ -539,7 +538,7 @@ export function landing() {
       <div class="wrap">
         <div class="cols">
           <div>
-            <a class="brand" href="#" data-scroll="top">${LOGO}<span>Consent<b class="cp-pro">Pro</b></span></a>
+            <a class="brand" href="#" data-scroll="top" aria-label="ConsentPro">${LOGO}</a>
             <p style="margin-top:12px;max-width:34ch">Consent, in your hands. Built for the DPDP Act 2023 and GDPR.</p>
           </div>
           <div>
